@@ -27,3 +27,20 @@ g7SortArr <- c("FRA", "GBR", "DEU", "ITA", "CAN", "USA", "JPN")
 
 # G7 sorting array WITHOUT the USA, because it's stats are so much higher than the rest, many plots can be rendered incomprehensible
 g7NoUSASortArr <- c("FRA", "GBR", "DEU", "ITA", "CAN", "JPN")
+
+euSortArr <-c("AUT", "BEL", "BGR", "CYP", "CZE", "DEU", "DNK", "ESP", "EST", "FIN",
+              "FRA", "GRC", "HRV", "HUN", "IRL", "ITA", "LTU", "LUX", "LVA", "MLT",
+              "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "SWE")
+
+natoSortArr <- c("ALB", "BEL", "BGR", "CAN", "CZE", "DEU", "DNK", "ESP", "EST", "FIN",
+                 "FRA", "GBR", "GRC", "HRV", "HUN", "ISL", "ITA", "LTU", "LUX", "LVA",
+                 "MKD", "MNE", "NLD", "NOR", "POL", "PRT", "ROU", "SVK", "SVN", "SWE",
+                 "TUR", "USA")
+
+rcepSortArr <- c("AUS", "BRN", "CHN", "IDN", "JPN", "KHM", "KOR", "LAO", "MMR", "MYS",
+          "NZL", "PHL", "SGP", "THA", "VNM")
+
+aseanSortArr <- c("BRN", "IDN", "KHM", "LAO", "MMR", "MYS", "PHL", "SGP", "THA", "TLS",
+           "VNM")
+
+bricsSortArr <- c("ARE", "BRA", "CHN", "EGY", "ETH", "IDN", "IND", "IRN", "RUS", "ZAF")
