@@ -6,6 +6,8 @@ install.packages("treemapify")
 install.packages("extrafont")
 install.packages("OECDdata")
 install.packages("stringr")
+font_import()
+loadfonts()
 
 library(readxl)
 library(ggplot2)
@@ -123,3 +125,11 @@ ds2LPIOVRByContinent23Plot <- ggplot(
   theme(
     axis.title.x = element_blank()
   )
+
+testSortArr <- bricsSortArr
+testTEMP <- ds1_complete %>% filter(REF_AREA %in% testSortArr)
+length(testSortArr)
+length(unique(testTEMP$REF_AREA))
+
+#rm(testSortArr)
+#rm(testTEMP)

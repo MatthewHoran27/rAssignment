@@ -4,6 +4,8 @@ install.packages("dplyr")
 install.packages("tidyr")
 install.packages("treemapify")
 install.packages("extrafont")
+font_import()
+loadfonts()
 
 library("readxl")
 library("ggplot2")
@@ -78,3 +80,6 @@ darkTheme_ds1 <- theme(
 
 #Select theme
 theme_ds1 <- darkTheme_ds1
+
+# Other colours:
+euBlue <- "#004494"
