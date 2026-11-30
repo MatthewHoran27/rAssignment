@@ -9,15 +9,19 @@ ds1EURoadTreePlot
 ds1EURoadTreeFacetPlot #not very useful
 
 ds2CZEIndexBarPlot
-ds2IndexFacetBarPlot
+ds2IndexFacetBarPlot #facet, not that useful
 
 
 # Global
 ds1G7CovidDifferenceBarPlot
-
-ds4ExportTradeValueWafflePlot
-
-# Continental
 ds1ContinentCovidDifferenceBarPlot
 
+ds2G7OVRProgressLinePlot
 ds2LPIOVRByContinent23Plot
+
+
+
+# Continental
+ds4ExportTradeValueWafflePlot
+ds2RCEPOVRLollipopPlot
+
