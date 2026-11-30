@@ -126,10 +126,45 @@ ds2LPIOVRByContinent23Plot <- ggplot(
     axis.title.x = element_blank()
   )
 
-testSortArr <- bricsSortArr
-testTEMP <- ds1_complete %>% filter(REF_AREA %in% testSortArr)
-length(testSortArr)
-length(unique(testTEMP$REF_AREA))
+ds2G7OVRProgressData = ds2 %>% filter(INDICATOR == "LPI_OVR" & COMP_BREAKDOWN_2 == "WB_LPI_SC" & COMP_BREAKDOWN_1 == "_T" & REF_AREA %in% g7SortArr)
+ds2G7OVRProgressData <- ds2G7OVRProgressData %>% select(where(~ n_distinct(.x) > 1))
 
-#rm(testSortArr)
-#rm(testTEMP)
+ds2G7OVRProgressLinePlot <- ggplot(
+  data = ds2G7OVRProgressData,
+  mapping = aes(x = TIME_PERIOD, y = OBS_VALUE, group = REF_AREA, colour = REF_AREA_LABEL)) +
+  geom_line(linewidth = 1.1) +
+  geom_point() +
+  scale_x_continuous(breaks = unique(ds2G7OVRProgressData$TIME_PERIOD)) +
+  labs(
+    title = "LPI Overall score progress",
+    subtitle = "Time period: 2007-2023\nReference area: G7",
+    caption = "Note: Several values missing - Source: World Bank",
+    dictionary = c(
+      TIME_PERIOD = "Year",
+      REF_AREA_LABEL = "Country",
+      OBS_VALUE = "Score value"
+    )
+  ) +
+  theme_ds1
+
+ds2RCEP23OVRData = ds2 %>% filter(INDICATOR == "LPI_OVR" & COMP_BREAKDOWN_2 == "WB_LPI_SC" & COMP_BREAKDOWN_1 == "_T" & REF_AREA %in% aseanSortArr & TIME_PERIOD == 2023)
+ds2RCEP23OVRData <- ds2RCEP23OVRData %>% select(where(~ n_distinct(.x) > 1))
+
+ds2RCEPOVRLollipopPlot <- ggplot(
+  data = ds2RCEP23OVRData, 
+  mapping = aes(x = reorder(REF_AREA, OBS_VALUE), y = OBS_VALUE)) +
+  geom_segment(
+    aes(x = REF_AREA, xend = REF_AREA, y = 0, yend = OBS_VALUE), colour = ds1_darkMain, linewidth = 1.2) +
+  geom_point(size = 10, color = ds1_darkMain, fill = "white", shape=21, stroke=1.5) +
+  geom_text(aes(label = OBS_VALUE)) +
+  labs(
+    title = "LPI Overall score in ASEAN countries",
+    subtitle = "Time period: 2023",
+    caption = "Source: World Bank",
+    dictionary = c(
+      TIME_PERIOD = "Year",
+      REF_AREA = "Country",
+      OBS_VALUE = "Score value"
+    )
+  ) +
+  theme_ds1
