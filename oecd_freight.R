@@ -40,14 +40,13 @@ ds1ByContinent <- ds1_complete %>%
     TRUE ~ "Other"
   ))
 
-# Rail transport '21 - '25 Volume per Quarter
+# Rail transport 'Q1'24 to Q4'25 Volume per Quarter
 ds1RailColPlot <- ggplot(
-  data = ds1Rail %>% filter(REF_AREA %in% visegrad4SortArr & FREQ == "Q" & TIME_PERIOD >= "2024-Q1" & TIME_PERIOD <= "2025-Q4"),
+  data = ds1Rail %>% filter(REF_AREA %in% c(visegrad4SortArr, "NLD", "AUT") & FREQ == "Q" & TIME_PERIOD >= "2024-Q1" & TIME_PERIOD <= "2025-Q4"),
   mapping = aes(x = TIME_PERIOD, y = OBS_VALUE, fill = Reference.area)) +
     geom_col() +
-    #scale_fill_viridis_d(option = fill) +
     labs(
-      title = "Rail transport quarterly",
+      title = "Rail transport quarterly - Area: Visegrad Group + IRL and AUT",
       subtitle = "From Q1'24 to Q4'25",
       x = "Year",
       y = "Volume",
@@ -56,15 +55,14 @@ ds1RailColPlot <- ggplot(
     ) +
     theme_ds1
 
-ds1Total2025 <- ds1_yearly %>% filter(TIME_PERIOD == 2025 & TRANSPORT_MODE %in% c("COASTAL", "PIPE", "RAIL", "ROAD", "IWW"))
+ds1Total2025 <- ds1_yearly %>% filter(TIME_PERIOD == 2025)
 
-# TODO: FIX
 ds1TotalBarPlot <- ggplot(
-  data = ds1Total2025 %>% filter(REF_AREA %in% visegrad4SortArr),
+  data = ds1Total2025 %>% filter(REF_AREA %in% c(visegrad4SortArr, "IRL", "AUT")),
   mapping = aes(x = REF_AREA, y = OBS_VALUE, fill = TRANSPORT_MODE)) +
   geom_bar(stat = "identity") +
   labs(
-    title = "Freight transport volume per transport mode in the Visegrad 4",
+    title = "Freight transport volume per transport mode in the Visegrad 4 (Incl. IRL and AUT)",
     subtitle = "Time period: 2025",
     fill = "Transport\nmode",
     caption = "Units: Millions of tons - Source: OECD",
@@ -87,12 +85,12 @@ ds1TotalWafflePlot <- ggplot(
 # Pie chart with OBS_VALUE per country
 # NOTE: weird artifact on the left side, no idea how to get rid of it
 ds1RailPiePlot <- ggplot(
-  data = ds1Rail %>% filter(FREQ == "Q" & REF_AREA %in% visegrad4SortArr),
+  data = ds1Rail %>% filter(FREQ == "Q" & REF_AREA %in% c(visegrad4SortArr, "SVN", "ROU")),
   mapping = aes(x = "", y = OBS_VALUE, fill = Reference.area)) +
   geom_bar(stat = "identity", width = 1) +
   coord_polar("y", start = 0) +
   labs(
-    title = "Total freight transport volume distribution in the Visegrad Group",
+    title = "Total freight transport volume distribution in the\nVisegrad Group (Incl. SVN and ROU)",
     subtitle = "Time period: 2025",
     caption = "Units: Millions of tons - Source: OECD",
     fill = "Reference\narea",
