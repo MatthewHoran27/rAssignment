@@ -168,3 +168,26 @@ ds2RCEPOVRLollipopPlot <- ggplot(
     )
   ) +
   theme_ds1
+
+ds2AfricaOVRData = ds2 %>% filter(INDICATOR == "LPI_OVR" & COMP_BREAKDOWN_2 == "WB_LPI_SC" & COMP_BREAKDOWN_1 == "_T" & REF_AREA %in% africaSortArr & TIME_PERIOD == 2023)
+ds2AfricaOVRData <- ds2AfricaOVRData %>% select(where(~ n_distinct(.x) > 1))
+
+ds2AfricaOVRRowChart <- ggplot(
+  data = ds2AfricaOVRData,
+  mapping = aes(x = OBS_VALUE, y = reorder(REF_AREA_LABEL, -OBS_VALUE))) +
+  geom_bar(stat = "identity", fill = "#00BC12", orientation = "y") +
+  geom_label(aes(label = OBS_VALUE), hjust = -0.1, colour = "#00BC12", fill = ds1_darkBg, size = 3, fontface = "bold") +
+  scale_x_continuous(labels = shortenLabels) +
+  labs(
+    title = "LPI Overall score in African countries",
+    subtitle = "Time period: 2023",
+    caption = "Source: World Bank",
+    dictionary = c(
+      `reorder(REF_AREA_LABEL, -OBS_VALUE)` = "Country",
+      OBS_VALUE = "Score value"
+    )
+  ) +
+  theme_ds1 +
+  theme(
+    axis.text.x = element_blank()
+  )
