@@ -83,3 +83,17 @@ theme_ds1 <- darkTheme_ds1
 
 # Other colours:
 euBlue <- "#004494"
+
+asean_colors <- c(
+  "Brunei Darussalam" = "#D680A4",
+  "Cambodia"          = "#D89000",
+  "Indonesia"         = "#FFDD00",
+  "Lao PDR"           = "#808080",
+  "Malaysia"          = "#00BF7D",
+  "Myanmar"           = "#00B0F6",
+  "Philippines"       = "#3B528B",
+  "Singapore"         = "#9590FF",
+  "Thailand"          = "#FF62BC",
+  "Timor-Leste"       = "#FF8800",
+  "Viet Nam"          = "#E76BF3"
+)
