@@ -39,7 +39,7 @@ ds2CZEIndexBarPlot = ggplot(
   data = ds2_OVR23 %>% filter(REF_AREA == "CZE"),
   mapping = aes(x = INDICATOR, y = OBS_VALUE, fill = INDICATOR_LABEL)) +
   geom_bar(stat = "identity") +
-  geom_text(aes(label = OBS_VALUE), colour = ds1_MAIN, vjust = -1) +
+  geom_text(aes(label = OBS_VALUE), colour = ds1_lightMain, vjust = -1) +
   scale_fill_discrete(
     labels = function(x) sub(".*: ", "", x)) +# shortens the legend labels
   labs(
@@ -185,9 +185,63 @@ ds2AfricaOVRRowChart <- ggplot(
     dictionary = c(
       `reorder(REF_AREA_LABEL, -OBS_VALUE)` = "Country",
       OBS_VALUE = "Score value"
+# Attach CONTINENT directly to ds2_OVR23 (which already has valid 2023 scores)
+ds2GlobalSubInd23 <- ds2_OVR23 %>%
+  mutate(
+    CONTINENT = case_when(
+      REF_AREA %in% europeSortArr ~ "Europe",
+      REF_AREA %in% asiaSortArr ~ "Asia",
+      REF_AREA %in% africaSortArr ~ "Africa",
+      REF_AREA %in% northAmericaSortArr ~ "North America",
+      REF_AREA %in% southAmericaSortArr ~ "South America",
+      REF_AREA %in% oceaniaSortArr ~ "Oceania",
+      TRUE ~ "Other"
+    ),
+    SHORT_INDICATOR = sub(".*: ", "", INDICATOR_LABEL)
+  ) %>%
+  filter(
+    INDICATOR != "LPI_OVR",
+    CONTINENT != "Other",
+    !is.na(OBS_VALUE)
+  )
+
+# Quick sanity check — should print > 0 rows
+nrow(ds2GlobalSubInd23)
+
+# Render Option 1 Boxplot
+ds2GlobalLPIBoxplot <- ggplot(
+  data = ds2GlobalSubInd23,
+  mapping = aes(x = CONTINENT, y = OBS_VALUE, fill = CONTINENT)
+) +
+  geom_boxplot(alpha = 0.75, outlier.shape = NA, colour = ds1_lightMain) +
+  geom_jitter(width = 0.18, alpha = 0.45, size = 1.5, colour = ds1_lightMain) +
+  facet_wrap(~ SHORT_INDICATOR, ncol = 3) +
+  scale_fill_manual(
+    values = c(
+      "Europe"        = "#00BF7D",
+      "North America" = "#9590FF",
+      "Oceania"       = "#00B0F6",
+      "Asia"          = "#FFDD00",
+      "South America" = "#D89000",
+      "Africa"        = "#D680A4"
+    ),
+    guide = "none"
+  ) +
+  labs(
+    title = "Global Logistics Performance distribution across sub-indicators",
+    subtitle = "Time period: 2023 | Every dot represents a country",
+    caption = "Source: World Bank",
+    x = NULL,
+    y = "LPI Score (1 - 5)",
+    dictionary = c(
+      CONTINENT = "Continent",
+      OBS_VALUE = "Score value",
+      SHORT_INDICATOR = "LPI Sub-indicator"
     )
   ) +
   theme_ds1 +
   theme(
     axis.text.x = element_blank()
+  )
+    axis.text.x = element_text(angle = 35, hjust = 1)
   )
