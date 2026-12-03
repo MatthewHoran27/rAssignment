@@ -18,6 +18,7 @@ library(tidyr)
 library(treemapify)
 library(extrafont)
 library("waffle")
+library(scales)
 library(stringr)
 
 
@@ -30,8 +31,9 @@ ds4 <- ds4 %>% mutate(Trade.Value.USD = round(Trade.Value.USD, 2))
 
 ds4World <- ds4 %>% filter(Partner == " WORLD [99]")
 ds4WorldExport <- ds4World %>% filter(Flow == "Export")
+ds4WorldImport <- ds4World %>% filter(Flow == "Import")
 
-ds4WaffleData <- ds4WorldExport %>% filter(Reporter != "ASEAN", Year == 2025)
+ds4WaffleData <- ds4WorldExport %>% filter(Reporter != "ASEAN" & Year == 2025)
 ds4WaffleData <- ds4WorldExport %>%
   group_by(Reporter) %>%
   summarise(Trade.Value.USD = sum(Trade.Value.USD, na.rm = TRUE), .groups = "drop")
@@ -50,6 +52,35 @@ ds4ExportTradeValueWafflePlot <- ggplot(
   ) +
   coord_equal() +
   theme_ds1
+
+ds4ImportTotalData <- ds4WorldImport %>% filter(Reporter != "ASEAN" & Year == 2025)
+ds4ImportTotalData <- ds4ImportTotalData %>%
+  group_by(Reporter) %>%
+  summarise(Trade.Value.USD = sum(Trade.Value.USD, na.rm = TRUE), .groups = "drop")
+
+shortenLabels <- label_number(accuracy = 0.1, scale_cut = cut_short_scale())
+
+ds4ImportRowPlot <- ggplot(
+  data = ds4ImportTotalData , 
+  mapping = aes(y = reorder(Reporter, -Trade.Value.USD), x = Trade.Value.USD)) +
+  geom_bar(stat = "identity", fill = "#f80", orientation = "y") +
+  geom_label(aes(label = shortenLabels(Trade.Value.USD)), hjust = -0.1, colour = "#f80", fill = ds1_darkBg, size = 3, fontface = "bold") +
+  scale_x_continuous(labels = shortenLabels) +
+  labs(
+    title = "Total import trade value in ASEAN countries",
+    subtitle = "Time period: 2025",
+    caption = "Units: Millions of USD - Source: ASEANstats",
+    dictionary = c(
+      Trade.Value.USD = "Trade value",
+      `reorder(Reporter, -Trade.Value.USD)` = "Country"
+    )
+  ) +
+  theme_ds1
+
+ds4CircularData <- ds4WorldExport %>% filter(Reporter != "ASEAN" & Year == 2025)
+ds4CircularData <- ds4CircularData %>%
+  group_by(Commodity, Reporter) %>%
+  summarise(Trade.Value.USD = sum(Trade.Value.USD, na.rm = TRUE), .groups = "drop")
 
 
 # -------------------------------------------------------------------------
